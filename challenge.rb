@@ -1,5 +1,14 @@
 # ----------------- Implementation (TODO) -----------------
-# TODO: Implement the method below.
+def group_by_prefix(words, n)
+  raise ArgumentError, "n deve ser maior ou igual a zero" if n <= 0 
+  raise ArgumentError, "words deve ser um Array" unless words.is_a?(Array)
+
+  valid_words = words.compact.select { |w| w.is_a?(String) && w.length >= n }
+  prefix_hash = valid_words.group_by { |w| w[0, n].downcase }
+
+  prefix_hash.values
+end
+
 # ----------------- Color helpers -----------------
 def green(t)  = "\e[32m#{t}\e[0m"
 def red(t)    = "\e[31m#{t}\e[0m"
